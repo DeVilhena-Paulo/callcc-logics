@@ -26,11 +26,26 @@ Follow the [installation instructions](#installation) to build the project (auto
 * [effect_handlers.v](/theories/case_studies/effect_handlers.v)
 * [with_perform.v](/theories/case_studies/with_perform.v)
 
+
 ## Code
 
 Implementation of `call/1cc` and `call/1cc0` in OCaml 5 and code for examples in the paper:
 
 * [src/call1cc0.ml](/src/call1cc0.ml)
+
+
+## Correspondence between paper and formalisation
+
+| Paper                   | `Rocq` formalisation                                                   |
+|-------------------------|------------------------------------------------------------------------|
+| `isCont k Q`            | `isKont k Q` ([logic.v](/theories/logic.v))                            |
+| `isCont₁ k Q`           | `isCont k Q` ([logic.v](/theories/logic.v))                            |
+| `{P} e {Q}`             | `{{P}} e @ NoFrame ; Many ; ⊤ {{Q}}` ([logic.v](/theories/logic.v))    |
+| `{{P}} e {{Q}}`         | `{{P}} e @ WithFrame ; Many ; ⊤ {{Q}}` ([logic.v](/theories/logic.v))  |
+| `{P} e {Q}₁`            | `{{P}} e @ NoFrame ; Once ; ⊤ {{Q}}` ([logic.v](/theories/logic.v))    |
+| `{{P}} e {{Q}}₁`        | `{{P}} e @ WithFrame ; Once ; ⊤ {{Q}}` ([logic.v](/theories/logic.v))  |
+| `wp/cc e {Q}`           | `wp/cc e @ NoFrame {{Q}}` ([logic.v](/theories/logic.v))               |
+| `wp/cc e {{Q}}`         | `wp/cc e @ WithFrame {{Q}}` ([logic.v](/theories/logic.v))             |
 
 
 ## Installation
@@ -84,5 +99,5 @@ and then try `./setup.sh` again. (You will later need to re-declare the `iris-de
 **RocqIDE.** If you want to browse the proofs using RocqIDE, you might need to install and use a fresh copy of the IDE on the new opam switch. To install RocqIDE, it suffices to run:
 
 ```
-opam install coqide.8.20.1
+opam install rocqide.9.3.0
 ```
