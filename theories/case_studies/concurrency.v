@@ -19,7 +19,7 @@ Section implementation.
       else
         let: "k" := queue_take "q" in throw: "k" #()
     in
-    let: "fork" := λ: "task", (call/1cc0: "k",
+    let: "spawn" := λ: "task", (call/1cc0: "k",
       queue_add "q" "k";;
       "task" #();;
       "next" #()
@@ -30,7 +30,7 @@ Section implementation.
       "next" #()
     )
     in
-    "main" "fork" "yield";;
+    "main" "spawn" "yield";;
     "next" #()
   )%V.
 
@@ -44,20 +44,20 @@ Section specification.
   Context `{QueueLib}.
 
   Definition with_coop_spec : iProp Σ := (∀ (main : val),
-    (∀ (fork yield : val) (I : iProp Σ),
+    (∀ (spawn yield : val) (I : iProp Σ),
 
-      (* Specification of [fork] (assumption). *)
+      (* Specification of [spawn] (assumption). *)
       (□ ∀ (task : val),
          I -∗
          (I -∗ wp/cc task #() @ WithFrame {{_, I}}) -∗
-         wp/cc fork task @ WithFrame {{_, I}}
+         wp/cc spawn task @ WithFrame {{_, I}}
       ) -∗
 
       (* Specification of [yield] (assumption). *)
       (□ (I -∗ wp/cc yield #() @ WithFrame {{_, I}})) -∗
 
       (* Specification of [main] (obligation). *)
-      I -∗ wp/cc main fork yield @ WithFrame {{_, I}}
+      I -∗ wp/cc main spawn yield @ WithFrame {{_, I}}
 
     ) -∗
 
